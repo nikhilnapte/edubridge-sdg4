@@ -39,7 +39,7 @@ EduBridge/
 │   ├── styles.css             # Responsive UN SDG 4 editorial design system
 │   └── app.js                 # Client state, API client, XSS-safe DOM rendering
 ├── scripts/
-│   └── smoke-test.js          # 12 end-to-end automated API & security tests
+│   └── smoke-test.js          # 13 end-to-end automated API & security tests
 └── README.md
 ```
 
@@ -50,20 +50,10 @@ EduBridge/
 **Requirements:** Node.js `>= 22.5.0` (tested on Node.js `v26.15.1`). Zero `npm install` required!
 
 ```bash
-cd EduBridge
 npm start
 ```
 
-Open **http://localhost:3000** in your browser.
-
-### Demo Accounts
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Student | `ananya@edubridge.org` | `Student@123` |
-| Educator | `prof.mehta@edubridge.org` | `Educator@123` |
-
-*(You can also click the **Student Demo** or **Educator Demo** buttons inside the Log In modal.)*
+Run the command from the project root (the folder containing package.json). Open **http://localhost:3000** in your browser. On Windows PowerShell, use `npm.cmd start` if script execution is disabled.
 
 ### Run Automated Tests
 
@@ -99,6 +89,11 @@ npm test
 | `PATCH` | `/api/requests/:id/status` | Toggle `open` / `fulfilled` status |
 
 ---
+
+## Project Submission
+
+- Source repository: https://github.com/nikhilnapte/edubridge-sdg4
+- Submission document: [SDG Quality Education report](SDG_QualityEducation_NikhilNapte.pdf)
 
 ## Future Scope
 

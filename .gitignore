@@ -6,3 +6,7 @@ data/.session_secret
 .env
 *.log
 .DS_Store
+
+# Local data and duplicate working copies
+data.json
+EduBridge/
