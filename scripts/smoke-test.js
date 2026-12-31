@@ -40,11 +40,21 @@ async function main() {
   try {
     await waitForServer();
 
-    // 1. Public endpoints
+    // 1. Public endpoints (including /api index and trailing-slash normalization)
+    const apiIndex = await req("/api");
+    assert.equal(apiIndex.status, 200);
+    assert.ok(Array.isArray(apiIndex.body.endpoints));
+
+    const apiIndexSlash = await req("/api/");
+    assert.equal(apiIndexSlash.status, 200);
+
     const stats = await req("/api/stats");
     assert.equal(stats.status, 200);
     assert.equal(stats.body.totalPaths, 4);
     assert.equal(stats.body.totalResources, 12);
+
+    const statsSlash = await req("/api/stats/");
+    assert.equal(statsSlash.status, 200);
 
     const paths = await req("/api/paths");
     assert.equal(paths.status, 200);
