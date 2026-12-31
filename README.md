@@ -1,5 +1,8 @@
 # EduBridge — UN SDG 4: Quality Education
 
+**Live Demo:** https://edubridge-sdg4.onrender.com  
+**GitHub Repository:** https://github.com/nikhilnapte/edubridge-sdg4
+
 **EduBridge** is a full-stack web application built to advance **United Nations Sustainable Development Goal 4 (Quality Education)**. It transforms scattered free learning materials into structured learning paths, concise study guides, server-graded practice quizzes, personalized progress tracking, and a community topic request board.
 
 ---
@@ -55,6 +58,15 @@ npm start
 
 Run the command from the project root (the folder containing package.json). Open **http://localhost:3000** in your browser. On Windows PowerShell, use `npm.cmd start` if script execution is disabled.
 
+### Demo Accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Student | `ananya@edubridge.org` | `Student@123` |
+| Educator | `prof.mehta@edubridge.org` | `Educator@123` |
+
+*(You can also click the **Student Demo** or **Educator Demo** buttons inside the Log In modal.)*
+
 ### Run Automated Tests
 
 ```bash
@@ -90,6 +102,10 @@ npm test
 
 ---
 
+## Deployment
+
+See [Render deployment instructions](DEPLOYMENT.md). The included [Blueprint](render.yaml) configures a Node web service. A public demo URL will be available after deployment.
+
 ## Project Submission
 
 - Source repository: https://github.com/nikhilnapte/edubridge-sdg4
@@ -109,7 +125,3 @@ npm test
 ## License
 
 MIT License — free to learn, fork, and expand for educational impact.
-
-## Render deployment
-
-See [deployment instructions](DEPLOYMENT.md) and [Render Blueprint](render.yaml). The public URL is available after deployment.
