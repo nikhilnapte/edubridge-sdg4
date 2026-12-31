@@ -56,7 +56,7 @@ EduBridge/
 npm start
 ```
 
-Run the command from the project root (the folder containing package.json). Open **http://localhost:3000** in your browser. On Windows PowerShell, use `npm.cmd start` if script execution is disabled.
+Run the command from the project root (the folder containing `package.json`) or open the live hosted app directly at **https://edubridge-sdg4.onrender.com/**. On Windows PowerShell, use `npm.cmd start` if script execution is disabled.
 
 ### Demo Accounts
 
