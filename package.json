@@ -1,0 +1,17 @@
+{
+  "name": "edubridge-sdg4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduBridge - Full-stack structured learning and free study resource platform for UN SDG 4: Quality Education",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/smoke-test.js",
+    "seed:reset": "node -e \"const fs=require('fs'); try{fs.unlinkSync('data/edubridge.db')}catch{}; console.log('Database cleared. Restart server to re-seed.');\""
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
