@@ -288,11 +288,44 @@ function getRecommendations(user) {
 }
 
 async function handleApi(req, res, url) {
-  const pathname = url.pathname;
+  const pathname = url.pathname.replace(/\/+$/, "") || "/";
   const method = req.method;
   const user = getAuthUser(req);
 
   try {
+    // API index
+    if (method === "GET" && pathname === "/api") {
+      return sendJson(res, 200, {
+        status: "ok",
+        service: "EduBridge SDG 4 API",
+        endpoints: [
+          "GET /api/health",
+          "GET /api/auth/me",
+          "POST /api/auth/register",
+          "POST /api/auth/login",
+          "POST /api/auth/logout",
+          "GET /api/stats",
+          "GET /api/paths",
+          "GET /api/paths/:id",
+          "GET /api/resources",
+          "POST /api/resources",
+          "GET /api/resources/:id",
+          "DELETE /api/resources/:id",
+          "POST /api/resources/:id/complete",
+          "POST /api/resources/:id/bookmark",
+          "POST /api/resources/:id/upvote",
+          "GET /api/recommendations",
+          "GET /api/quizzes",
+          "GET /api/quizzes/:id",
+          "POST /api/quizzes/:id/attempt",
+          "GET /api/dashboard",
+          "GET /api/requests",
+          "POST /api/requests",
+          "POST /api/requests/:id/vote",
+          "PATCH /api/requests/:id/status"
+        ]
+      });
+    }
     // Health check
     if (method === "GET" && pathname === "/api/health") {
       return sendJson(res, 200, { status: "ok", service: "EduBridge SDG 4", timestamp: new Date().toISOString() });
@@ -773,7 +806,7 @@ async function handleApi(req, res, url) {
       return sendJson(res, 200, { requestId, status: nextStatus });
     }
 
-    return sendJson(res, 404, { error: "API route not found." });
+    return sendJson(res, 404, { error: "Endpoint not available." });
   } catch (err) {
     console.error("API error:", err);
     return sendJson(res, 400, { error: err.message || "Unexpected request error." });
@@ -782,7 +815,7 @@ async function handleApi(req, res, url) {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-  if (url.pathname.startsWith("/api/")) {
+  if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
     return handleApi(req, res, url);
   }
   return serveStatic(res, url.pathname);
