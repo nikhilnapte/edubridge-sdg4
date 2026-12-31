@@ -821,6 +821,6 @@ const server = http.createServer((req, res) => {
   return serveStatic(res, url.pathname);
 });
 
-server.listen(PORT, () => {
-  console.log(`EduBridge (SDG 4) running at http://localhost:${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`EduBridge (SDG 4) running on port ${PORT} (http://localhost:${PORT})`);
 });
