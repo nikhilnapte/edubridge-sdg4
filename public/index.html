@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBridge · Structured Open Learning for SDG 4</title>
+  <meta name="description" content="EduBridge is a free full-stack study resource platform with structured learning paths, interactive quizzes, and progress tracking for UN SDG 4: Quality Education.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#home" data-nav="home" aria-label="EduBridge home">
+        <span class="brand-badge" aria-hidden="true">EB</span>
+        <span class="brand-text">
+          <strong>EduBridge</strong>
+          <small>SDG 4 · Quality Education</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" data-nav="home" class="active">Overview</a>
+        <a href="#paths" data-nav="paths">Learning Paths</a>
+        <a href="#library" data-nav="library">Library</a>
+        <a href="#quizzes" data-nav="quizzes">Quizzes</a>
+        <a href="#requests" data-nav="requests">Requests</a>
+        <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-ghost btn-sm" id="loginBtn" type="button">Log in</button>
+        <button class="btn btn-primary btn-sm" id="registerBtn" type="button">Join free</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- HOME / OVERVIEW VIEW -->
+    <section class="view active" id="view-home" aria-label="Overview">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="sdg-pill"><span class="sdg-dot"></span> UN Sustainable Development Goal 4</span>
+            <h1>Quality education,<br><em>structured</em> for every learner.</h1>
+            <p class="hero-lead">
+              EduBridge turns scattered free materials into guided learning paths, concise study guides,
+              interactive quizzes, and measurable progress — built so no student falls behind due to cost or confusion.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" type="button" data-nav="paths">Explore learning paths</button>
+              <button class="btn btn-outline btn-lg" type="button" data-nav="library">Browse free library</button>
+            </div>
+            <div class="hero-metrics" id="heroMetrics">
+              <div><strong id="statResources">12</strong><span>Curated resources</span></div>
+              <div><strong id="statPaths">4</strong><span>Guided paths</span></div>
+              <div><strong id="statQuizzes">3</strong><span>Practice quizzes</span></div>
+              <div><strong id="statLearners">3</strong><span>Active learners</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Preview of structured learning progress">
+            <div class="preview-card main-preview">
+              <div class="preview-top">
+                <span class="chip chip-crimson">Full-Stack Web</span>
+                <span class="preview-meta">Beginner · 14 hrs</span>
+              </div>
+              <h3>Your structured study roadmap</h3>
+              <ul class="roadmap-preview">
+                <li class="done"><span class="step-dot">✓</span><div><strong>Semantic HTML5 & Accessibility</strong><small>30 min · Completed</small></div></li>
+                <li class="done"><span class="step-dot">✓</span><div><strong>Responsive Flexbox & Grid</strong><small>45 min · Completed</small></div></li>
+                <li class="current"><span class="step-dot">3</span><div><strong>Modern JavaScript & Fetch API</strong><small>50 min · Up next</small></div></li>
+                <li><span class="step-dot">4</span><div><strong>Secure REST APIs with Node.js</strong><small>60 min · Locked? Never.</small></div></li>
+              </ul>
+              <div class="preview-progress">
+                <div class="progress-head"><span>Path progress</span><strong>50% complete</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-quiz">
+              <span class="badge-icon">Q</span>
+              <div><strong>Quiz Verified</strong><small>Instant feedback & review</small></div>
+            </div>
+            <div class="floating-badge badge-open">
+              <span class="badge-icon teal">∞</span>
+              <div><strong>100% Free Access</strong><small>Zero paywalls · Open notes</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Why EduBridge exists</span>
+              <h2>Bridging the gap between<br>free content and real mastery.</h2>
+            </div>
+            <p class="section-sub">Students often have thousands of links — yet zero sequence. EduBridge combines curation, practice, and accountability in one lightweight platform.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-num">01</span>
+              <h3>Structured Learning Paths</h3>
+              <p>Step-by-step roadmaps sequence topics from beginner to intermediate so learners always know what to study next.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-num">02</span>
+              <h3>Curated Resource Library</h3>
+              <p>Filter open guides, notes, videos, and practice worksheets by subject, format, difficulty, and keywords.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-num">03</span>
+              <h3>Graded Practice Quizzes</h3>
+              <p>Server-scored quizzes deliver instant explanations and save attempt history so weak areas stand out clearly.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-num">04</span>
+              <h3>Community Topic Requests</h3>
+              <p>Learners request missing notes or tutorials, upvote priorities, and educators mark requests fulfilled once published.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Smart recommendations</span>
+              <h2>Suggested next steps</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" data-nav="library">View full library →</button>
+          </div>
+          <div class="cards-grid cols-3" id="homeRecommendations">
+            <div class="skeleton-card">Loading recommendations…</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- LEARNING PATHS VIEW -->
+    <section class="view" id="view-paths" aria-label="Learning Paths">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Guided curriculum</span>
+            <h1>Structured Learning Paths</h1>
+            <p>Follow curated module sequences built for steady, measurable progress. Sign in to save completion across sessions.</p>
+          </div>
+        </div>
+        <div class="cards-grid cols-2" id="pathsGrid">
+          <div class="skeleton-card">Loading learning paths…</div>
+        </div>
+        <div class="path-detail-panel" id="pathDetailPanel" hidden></div>
+      </div>
+    </section>
+
+    <!-- RESOURCE LIBRARY VIEW -->
+    <section class="view" id="view-library" aria-label="Resource Library">
+      <div class="container section-pad">
+        <div class="page-head split-head">
+          <div>
+            <span class="eyebrow">Open-access collection</span>
+            <h1>Study Resource Library</h1>
+            <p>Browse free notes, guides, videos, and practice exercises contributed by educators and the community.</p>
+          </div>
+          <button class="btn btn-primary" id="openPublishBtn" type="button">+ Contribute resource</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <input type="search" id="searchInput" placeholder="Search topics, titles, or authors…" aria-label="Search study resources">
+          </div>
+          <select id="subjectFilter" aria-label="Filter by subject">
+            <option value="All">All subjects</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Digital Skills">Digital Skills</option>
+          </select>
+          <select id="typeFilter" aria-label="Filter by format">
+            <option value="All">All formats</option>
+            <option value="Guide">Guide</option>
+            <option value="Notes">Notes</option>
+            <option value="Interactive">Interactive</option>
+            <option value="Video">Video</option>
+            <option value="Practice">Practice</option>
+          </select>
+          <select id="difficultyFilter" aria-label="Filter by difficulty">
+            <option value="All">All levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="bookmarkFilterBtn" type="button" aria-pressed="false">Saved only</button>
+        </div>
+
+        <div class="results-meta" id="libraryCount">Showing resources…</div>
+        <div class="cards-grid cols-3" id="resourcesGrid">
+          <div class="skeleton-card">Loading library…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZZES VIEW -->
+    <section class="view" id="view-quizzes" aria-label="Practice Quizzes">
+      <div class="container section-pad">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">Active recall</span>
+            <h1>Practice Quizzes</h1>
+            <p>Check your understanding with server-graded quizzes and detailed answer explanations. Log in to save scores to your dashboard.</p>
+          </div>
+        </div>
+        <div class="cards-grid cols-3" id="quizzesGrid">
+          <div class="skeleton-card">Loading quizzes…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC REQUESTS VIEW -->
+    <section class="view" id="view-requests" aria-label="Topic Requests">
+      <div class="container section-pad">
+        <div class="page-head split-head">
+          <div>
+            <span class="eyebrow">Student-driven curation</span>
+            <h1>Community Topic Requests</h1>
+            <p>Missing a guide or practice sheet? Request it below or upvote topics other students need most.</p>
+          </div>
+          <button class="btn btn-primary" id="openRequestBtn" type="button">+ Request a topic</button>
+        </div>
+        <div class="requests-list" id="requestsList">
+          <div class="skeleton-card">Loading requests…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section class="view" id="view-dashboard" aria-label="Student Dashboard">
+      <div class="container section-pad" id="dashboardContent">
+        <div class="skeleton-card">Loading dashboard…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand light">
+          <span class="brand-badge">EB</span>
+          <span class="brand-text">
+            <strong>EduBridge</strong>
+            <small>SDG 4 · Quality Education</small>
+          </span>
+        </div>
+        <p class="footer-copy">Built as a full-stack web solution promoting inclusive, structured, and equitable quality education for lifelong learning.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <a href="#paths" data-nav="paths">Learning Paths</a>
+        <a href="#library" data-nav="library">Resource Library</a>
+        <a href="#quizzes" data-nav="quizzes">Practice Quizzes</a>
+        <a href="#requests" data-nav="requests">Topic Requests</a>
+      </div>
+      <div>
+        <h4>UN SDG 4</h4>
+        <a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener noreferrer">About UN Goal 4 ↗</a>
+        <a href="#dashboard" data-nav="dashboard">Progress Dashboard</a>
+        <span class="footer-note">Node.js · SQLite · Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close modal">×</button>
+      <span class="eyebrow" id="authEyebrow">Welcome back</span>
+      <h2 id="authModalTitle">Log in to EduBridge</h2>
+
+      <div class="demo-creds" id="demoCredsBox">
+        <span class="demo-label">Quick demo fill:</span>
+        <button class="btn-chip" type="button" id="fillStudentBtn">Student Demo</button>
+        <button class="btn-chip" type="button" id="fillEducatorBtn">Educator Demo</button>
+      </div>
+
+      <form id="authForm" class="stack-form">
+        <label id="authNameWrap" hidden>
+          Full name
+          <input name="name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name">
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" required minlength="6" placeholder="At least 6 characters" autocomplete="current-password">
+        </label>
+        <label id="authRoleWrap" hidden>
+          Account role
+          <select name="role">
+            <option value="student">Student / Learner</option>
+            <option value="educator">Educator / Mentor</option>
+          </select>
+        </label>
+        <p class="form-error" id="authError" role="alert"></p>
+        <button class="btn btn-primary btn-full" type="submit" id="authSubmitBtn">Log in</button>
+      </form>
+      <button class="link-switch" id="authToggleBtn" type="button">New to EduBridge? Create a free account</button>
+    </div>
+  </div>
+
+  <!-- RESOURCE DETAIL MODAL -->
+  <div class="modal-backdrop" id="resourceModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close modal">×</button>
+      <div id="resourceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PUBLISH RESOURCE MODAL -->
+  <div class="modal-backdrop" id="publishModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close modal">×</button>
+      <span class="eyebrow">Share open knowledge</span>
+      <h2 id="publishModalTitle">Contribute a Study Resource</h2>
+      <form id="publishForm" class="grid-form">
+        <label class="span-2">
+          Title
+          <input name="title" required minlength="4" placeholder="e.g. Intro to CSS Animations & Transitions">
+        </label>
+        <label>
+          Subject
+          <select name="subject" required>
+            <option>Web Development</option>
+            <option>Computer Science</option>
+            <option>Mathematics</option>
+            <option>Digital Skills</option>
+          </select>
+        </label>
+        <label>
+          Format
+          <select name="type" required>
+            <option>Guide</option>
+            <option>Notes</option>
+            <option>Interactive</option>
+            <option>Video</option>
+            <option>Practice</option>
+          </select>
+        </label>
+        <label>
+          Difficulty
+          <select name="difficulty" required>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <label>
+          Duration (minutes)
+          <input name="duration_mins" type="number" min="5" max="600" value="30" required>
+        </label>
+        <label class="span-2">
+          Assign to Learning Path (optional)
+          <select name="path_id" id="publishPathSelect">
+            <option value="">Standalone resource</option>
+          </select>
+        </label>
+        <label class="span-2">
+          External free link (optional)
+          <input name="url" type="url" placeholder="https://developer.mozilla.org/...">
+        </label>
+        <label class="span-2">
+          Short summary
+          <textarea name="summary" rows="2" required minlength="10" placeholder="Explain clearly what learners will gain from this resource."></textarea>
+        </label>
+        <label class="span-2">
+          Key study notes (optional)
+          <textarea name="content" rows="4" placeholder="Add bullet points, key formulas, or a quick practice prompt."></textarea>
+        </label>
+        <p class="form-error span-2" id="publishError" role="alert"></p>
+        <button class="btn btn-primary span-2" type="submit">Publish resource</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REQUEST TOPIC MODAL -->
+  <div class="modal-backdrop" id="requestModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close modal">×</button>
+      <span class="eyebrow">Community board</span>
+      <h2 id="requestModalTitle">Request a Study Topic</h2>
+      <form id="requestForm" class="stack-form">
+        <label>
+          Topic title
+          <input name="title" required minlength="5" placeholder="e.g. Beginner guide to REST API authentication">
+        </label>
+        <label>
+          Subject
+          <select name="subject" required>
+            <option>Web Development</option>
+            <option>Computer Science</option>
+            <option>Mathematics</option>
+            <option>Digital Skills</option>
+          </select>
+        </label>
+        <label>
+          What would help most?
+          <textarea name="details" rows="3" required minlength="10" placeholder="Describe your exam, goal, or concept that feels confusing."></textarea>
+        </label>
+        <p class="form-error" id="requestError" role="alert"></p>
+        <button class="btn btn-primary btn-full" type="submit">Submit request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUIZ RUNNER MODAL -->
+  <div class="modal-backdrop" id="quizModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close modal">×</button>
+      <div id="quizModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
