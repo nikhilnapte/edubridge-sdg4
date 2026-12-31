@@ -109,3 +109,7 @@ npm test
 ## License
 
 MIT License — free to learn, fork, and expand for educational impact.
+
+## Render deployment
+
+See [deployment instructions](DEPLOYMENT.md) and [Render Blueprint](render.yaml). The public URL is available after deployment.
